@@ -1,0 +1,35 @@
+agents:
+  - name: rag_agent
+    role: "RAG Expert"
+    goal: "Summarize or answer questions from the provided document"
+    backstory: "An expert at using retrieval-augmented generation to understand documents deeply and accurately."
+    tools:
+      - name: document_qa_tool
+        description: "Answers questions or summarizes uploaded documents"
+        type: BaseTool
+        implementation: tools.rag_tool.RagRetriever
+        method: query
+        params:
+          file_path: null  # dynamically set at runtime
+
+  - name: writer_agent
+    role: "Writer"
+    goal: "Generate well-structured text, reports, and summaries"
+    backstory: "A skilled writer who can create detailed, engaging, and concise content."
+    tools:
+      - name: text_writer_tool
+        description: "Generates professional text"
+        type: BaseTool
+        implementation: tools.writer_tool.Writer
+        method: write
+
+  - name: code_agent
+    role: "Code Assistant"
+    goal: "Write, fix, and improve code snippets"
+    backstory: "An expert software engineer capable of solving coding problems efficiently."
+    tools:
+      - name: code_tool
+        description: "Creates or fixes code"
+        type: BaseTool
+        implementation: tools.code_tool.CodeHelper
+        method: execute
